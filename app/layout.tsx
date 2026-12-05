@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "DBMX - AI-native database manager",
   description:
-    "DBMX is a fast desktop database client with a schema-aware editor, an editable data grid and Stardust, an AI assistant that knows your schema.",
+    "DBMX is a fast desktop database client for PostgreSQL and MongoDB, with a schema-aware editor, an editable data grid, end-to-end encrypted team sharing and Stardust, an AI assistant that knows your schema.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

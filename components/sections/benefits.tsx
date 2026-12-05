@@ -11,9 +11,9 @@ const left = [
 ];
 
 const right = [
-  { icon: ShieldCheck, title: "Your connections stay local", body: "Hosts, users and passwords live on your machine and are never sent to our servers." },
-  { icon: KeyRound, title: "Your keys or ours", body: "Use Stardust's built-in models, or bring your own provider key." },
-  { icon: Keyboard, title: "Keyboard first", body: "Run, explain, format and save without leaving the keys. ⌘P finds everything else." },
+  { icon: ShieldCheck, title: "Local by default", body: "Local connections live on your machine, with passwords and keys encrypted by a key in your system keychain. Nothing syncs unless you choose Personal or a team." },
+  { icon: KeyRound, title: "Your keys or ours", body: "On a Pro or Team plan, use Stardust's built-in models or add your own provider key." },
+  { icon: Keyboard, title: "Keyboard first", body: "Run, explain, format and save without leaving the keys. ⌘P opens the command palette." },
 ];
 
 function Tile({ icon: Icon, title, body, i }: { icon: typeof Feather; title: string; body: string; i: number }) {

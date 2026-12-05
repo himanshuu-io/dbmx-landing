@@ -3,8 +3,8 @@ import { cn } from "@/lib/utils";
 /** Database engines, set as plain type so no third-party logos ship with the site. */
 const engines = [
   { name: "PostgreSQL", status: "Available now", live: true },
-  { name: "MySQL", status: "Coming soon", live: false },
-  { name: "MongoDB", status: "Coming soon", live: false },
+  { name: "MongoDB", status: "Available now", live: true },
+  { name: "MySQL", status: "Planned", live: false },
 ];
 
 export function Logos() {

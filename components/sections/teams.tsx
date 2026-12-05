@@ -10,7 +10,7 @@ const points = [
   {
     icon: EyeOff,
     title: "We see who, not what",
-    body: "The server knows who shares with whom and when. It never receives a connection's name, host or password.",
+    body: "The server knows who shares with whom and when. It does not receive a connection's name, host or password.",
   },
   {
     icon: ScrollText,

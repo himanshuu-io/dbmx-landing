@@ -10,7 +10,7 @@ const cases = [
   { icon: ChartColumn, title: "Ad-hoc analysis", body: "Answer the question from the product meeting in a query, then export it to CSV." },
   { icon: Wrench, title: "Data fixes", body: "Correct a bad value in the grid, review the change, then save it with ⌘S." },
   { icon: Hammer, title: "Schema changes", body: "Add a column, an index or a constraint visually, applied in one transaction." },
-  { icon: Rows3, title: "Slow query triage", body: "Run EXPLAIN on ⌘E and have Stardust walk you through the plan and the fix." },
+  { icon: Rows3, title: "Slow query triage", body: "Run EXPLAIN on ⌘E and read the plan beside your query." },
 ];
 
 export function UseCases() {

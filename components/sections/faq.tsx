@@ -13,7 +13,11 @@ const faqs = [
   },
   {
     q: "Which databases does it support?",
-    a: "PostgreSQL today, wherever it runs: your laptop, a VM, Amazon RDS, Supabase, Neon and the like. MySQL and MongoDB support is coming soon.",
+    a: "PostgreSQL and MongoDB, wherever they run: your laptop, a VM, Amazon RDS, Supabase, Neon and the like. MongoDB connections have no SSH tunnel or TLS certificate options and no Stardust AI yet. MySQL is not supported.",
+  },
+  {
+    q: "Do I need an account?",
+    a: "No. Connecting, querying, editing and exporting work without one. An account is needed for Stardust AI, Personal connections and teams.",
   },
   {
     q: "Which platforms can I use it on?",
@@ -25,15 +29,15 @@ const faqs = [
   },
   {
     q: "What does Stardust AI see?",
-    a: "Your table definitions (names, columns, types and constraints) and the messages you send. It never sees the rows in your tables, and it never runs queries on its own.",
+    a: "Your table definitions (names, columns, types and constraints) and the messages you send. It never sees the rows in your tables, and it never runs queries on its own. Your question and table definitions pass through dbmx's server to the model provider.",
   },
   {
     q: "Can I use my own AI provider key?",
-    a: "Yes. Use the models that come with Stardust, or switch to bring-your-own-key and add a key for Anthropic, OpenAI, Gemini, DeepSeek, Mistral or Groq.",
+    a: "Yes, on a Pro or Team plan or during the 14-day trial. Use the models that come with Stardust, or add a key for Anthropic, OpenAI, Gemini, DeepSeek, Mistral or Groq. Your key is held by dbmx's AI service, and requests still pass through it.",
   },
   {
     q: "Where are my connection details stored?",
-    a: "On your machine. Hosts, users and passwords are kept in DBMX's local app data and are never sent to our servers. You can reach private databases over SSH tunnels and SSL.",
+    a: "On your machine by default, with passwords and keys encrypted by a key in your system keychain. If you sign in, Personal connections and connections shared with a team are also stored on our servers, end-to-end encrypted, so we cannot read them. You can reach private databases over SSH tunnels and SSL.",
   },
   {
     q: "What does it cost?",

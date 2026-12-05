@@ -1,9 +1,9 @@
 import { HardDrive, KeyRound, ScanEye } from "lucide-react";
 
 const points = [
-  { icon: HardDrive, title: "Connections stay local", body: "Connection details are stored on your machine and never sent to our servers." },
+  { icon: HardDrive, title: "Local by default", body: "Connections you keep as Local never leave your machine. Personal and team connections sync end-to-end encrypted: our servers hold copies they cannot read." },
   { icon: ScanEye, title: "AI sees structure, not rows", body: "Stardust gets your table definitions and your question, never the data in them." },
-  { icon: KeyRound, title: "AI is opt-in", body: "Stardust is off until you turn it on, and you can bring your own provider key." },
+  { icon: KeyRound, title: "AI is opt-in", body: "Stardust is off until you sign in and turn it on. It needs a Pro or Team plan, and both start with a 14-day trial." },
 ];
 
 export function Security() {
@@ -20,6 +20,9 @@ export function Security() {
           DBMX talks to your database directly from your machine. When you use AI, only what it needs to write good SQL
           goes along with your question.
         </p>
+        <a href="/security" className="mt-4 inline-block text-sm text-coral hover:underline">
+          How sharing is encrypted, and where the limits are
+        </a>
       </div>
       <ul className="grid gap-3">
         {points.map((p) => (

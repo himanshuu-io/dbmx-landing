@@ -23,7 +23,7 @@ export function Features() {
         <Card
           icon={Sparkles}
           title="Stardust AI"
-          body="Ask in plain language and get SQL written against your actual schema. Explain a query, tune a slow one or sketch a new table. Use our models or bring your own key."
+          body="Ask in plain language and get SQL written against your actual schema. Explain a query, tune a slow one or sketch a new table. Included with Pro and Team, free to try for 14 days."
           className="border-b border-divide md:border-r"
         >
           {/* Served as the original PNG and shown at ~1.7x density so the text stays sharp. The
@@ -211,8 +211,9 @@ function ByokBlock() {
           Bring your own AI provider key
         </p>
         <p className="mt-2 max-w-md text-sm text-neutral-400">
-          Start with the models that come with Stardust. When you want a specific provider, switch off Stardust
-          models and add your own API key. Stardust then runs on your account, with the models you already pay for.
+          On a Pro or Team plan, start with the models that come with Stardust. When you want a specific provider,
+          switch off Stardust models and add your own API key. Stardust then runs on your provider account, with the
+          models you already pay for.
         </p>
         <ul className="mt-6 flex flex-wrap gap-2">
           {providers.map((p) => (

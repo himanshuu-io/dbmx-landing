@@ -118,7 +118,7 @@ export default function Security() {
         <p className="text-neutral-400">
           On PostgreSQL, a created login can use only the schemas you pick when sharing (
           <code>public</code> unless you choose others). Read-only gets SELECT on their tables,
-          including tables made later; read &amp; write adds INSERT, UPDATE, DELETE and use of
+          including tables you create later; read &amp; write adds INSERT, UPDATE, DELETE and use of
           sequences. Neither can create tables (but see the PostgreSQL 14 note under the limits). On
           MongoDB the login gets the <code>read</code> or <code>readWrite</code> role on the
           database. dbmx connects with a new login once before sharing it, and drops it if that

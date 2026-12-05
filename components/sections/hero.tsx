@@ -81,12 +81,12 @@ export function Hero() {
             {...fade(afterHeadline + 0.24)}
             className="mt-10 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-neutral-400"
           >
-            <span>PostgreSQL, with MySQL &amp; MongoDB soon</span>
+            <span>PostgreSQL &amp; MongoDB</span>
             <span className="hidden h-4 w-px bg-neutral-700 sm:block" />
             <span>Native app for macOS, Windows and Linux</span>
             <span className="hidden h-4 w-px bg-neutral-700 sm:block" />
             <span>
-              Connections stay <span className="text-neutral-50">on your machine</span>
+              Local by default, <span className="text-neutral-50">end-to-end encrypted</span> when shared
             </span>
           </motion.div>
         </div>
