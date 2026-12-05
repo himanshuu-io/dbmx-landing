@@ -4,7 +4,7 @@ import { Logo } from "@/components/ui";
 export const metadata: Metadata = {
   title: "Security - DBMX",
   description:
-    "How dbmx shares database connections with your team end to end encrypted, and where the limits are.",
+    "How dbmx encrypts Personal connections and the connections you share with your team, and where the limits are.",
 };
 
 const repo = "https://github.com/stardust1420/dbmx/blob/main/app";
@@ -18,7 +18,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
-// A static page: how Teams connection sharing is encrypted, and what it does
+// A static page: how Personal sync and Teams connection sharing are encrypted, and what they do
 // not protect against. Keep it in step with docs/teams-setup.md in the app repo.
 export default function Security() {
   return (
@@ -43,6 +43,11 @@ export default function Security() {
             Encrypted share blobs, one per recipient device, each signed by the sharer. Names,
             hosts and passwords are inside the encryption.
           </li>
+          <li>
+            Each team connection&apos;s record (the connection, who it is shared with, and logins
+            waiting to be dropped), encrypted with a team key that only the team&apos;s owner holds,
+            so any of the owner&apos;s devices can pick it up.
+          </li>
         </ul>
         <p className="text-neutral-400">
           It never receives a plaintext connection, a private key, the recovery code or a
@@ -51,6 +56,15 @@ export default function Security() {
           audience, default access, login mode, whether a password is included, and versions
           and timestamps. So the server sees who shares with whom and how (read or write,
           created login or password included), just not what the connection is.
+        </p>
+      </Section>
+
+      <Section title="Personal connections">
+        <p className="text-neutral-400">
+          A Personal connection is encrypted on your computer with a key only your identity can
+          open, and stored on the server so your other devices can fetch it. The server sees that
+          an item exists, its version and when it changed, not its name, host or password. Local
+          connections stay on the computer they were made on; they are not synced.
         </p>
       </Section>
 
@@ -96,9 +110,19 @@ export default function Security() {
           whatever access that login has. A created login has a generated name
           (dbmx_&lt;first name&gt;_&lt;4 random characters&gt;) and a random 32-character
           password, and is dropped when you stop sharing, when you remove the member, or when
-          the member leaves or the team is deleted (on your next sync, on the device you shared
-          from). If your database is unreachable at that moment, the drop is queued and retried,
-          and dbmx lists it as pending. Logging out of dbmx revokes nothing.
+          the member leaves or the team is deleted (on your next sync, from any of your devices).
+          If your database is unreachable at that moment, the drop is queued and retried, and dbmx
+          lists it as pending. A member&apos;s already open database session is not ended, but its
+          next statement is refused. Logging out of dbmx revokes nothing.
+        </p>
+        <p className="text-neutral-400">
+          On PostgreSQL, a created login can use only the schemas you pick when sharing (
+          <code>public</code> unless you choose others). Read-only gets SELECT on their tables,
+          including tables made later; read &amp; write adds INSERT, UPDATE, DELETE and use of
+          sequences. Neither can create tables (but see the PostgreSQL 14 note under the limits). On
+          MongoDB the login gets the <code>read</code> or <code>readWrite</code> role on the
+          database. dbmx connects with a new login once before sharing it, and drops it if that
+          fails.
         </p>
       </Section>
 
@@ -136,13 +160,17 @@ export default function Security() {
             not a leak.
           </li>
           <li>
-            Trust on first use: a hacked server can hand a brand-new device an attacker identity
-            instead of yours. It never gets your keys, and your teammates&apos; pins reject it,
-            but compare fingerprints so you are not the one who is fooled.
+            Approving a device is trust on first use: the device you approve from checks the new
+            device&apos;s key code, but the new device only checks that the identity it receives is
+            the one the server reports. A hacked server could hand a brand-new device an identity
+            of its own making instead of yours. It never gets your keys, and your teammates&apos;
+            pins see &quot;key changed&quot;, but compare your fingerprint on both devices after
+            approval so you are not the one who is fooled.
           </li>
           <li>
-            Anyone holding your dbmx account session can reset your identity. Your teammates then
-            see &quot;key changed&quot; and must accept the new key.
+            If you lose every device and your recovery code, your identity cannot be recovered.
+            There is no reset, so your Personal connections and the team connections you own stay
+            unreadable.
           </li>
           <li>
             PostgreSQL grants some rights to everyone by default. On PostgreSQL 14 and older any
@@ -160,8 +188,8 @@ export default function Security() {
           <li>
             Once a member has seen a connection, you cannot take back what they saw. Removing
             them drops the login dbmx created for them, but if they know a shared password,
-            change it. The drop runs from the device you shared from, so it waits until that
-            device next syncs.
+            change it. When a member leaves, the drop runs on your next sync, from any of your
+            devices. A member&apos;s already open database session is not ended.
           </li>
           <li>The dbmx app is not code-signed yet, so your system may warn when you open it.</li>
         </ul>

@@ -5,6 +5,7 @@ import { Hero } from "@/components/sections/hero";
 import { Logos } from "@/components/sections/logos";
 import { HowItWorks } from "@/components/sections/how-it-works";
 import { Features } from "@/components/sections/features";
+import { Teams } from "@/components/sections/teams";
 import { UseCases } from "@/components/sections/use-cases";
 import { Benefits } from "@/components/sections/benefits";
 import { Security } from "@/components/sections/security";
@@ -26,6 +27,8 @@ export default function Home() {
         <HowItWorks />
         <Rule />
         <Features />
+        <Rule />
+        <Teams />
         <Rule />
         <UseCases />
         <Rule />
