@@ -19,7 +19,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 // A static page: how Personal sync and Teams connection sharing are encrypted, and what they do
-// not protect against. Keep it in step with docs/teams-setup.md in the app repo.
+// not protect against. Keep it in step with the app's sharing code (app/teams_*.go).
 export default function Security() {
   return (
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-10 px-6 py-16">
@@ -173,6 +173,12 @@ export default function Security() {
             unreadable.
           </li>
           <li>
+            Anyone holding your dbmx account session can replace your identity through the server
+            by sending new keys. Your devices&apos; certificates are cleared, the shares sent to
+            you are deleted, and your teammates see &quot;key changed&quot;. You lose access to
+            what was shared with you until you set up and approve your devices again.
+          </li>
+          <li>
             PostgreSQL grants some rights to everyone by default. On PostgreSQL 14 and older any
             role can create objects in the <code>public</code> schema. dbmx tells you this when
             it previews a login&apos;s statements, but does not revoke it from your database.
@@ -201,7 +207,11 @@ export default function Security() {
           <a className="underline" href={`${repo}/teams_crypto.go`}>
             app/teams_crypto.go
           </a>{" "}
-          and the sync and trust checks are in{" "}
+          Personal sync is in{" "}
+          <a className="underline" href={`${repo}/vault_crypto.go`}>
+            app/vault_crypto.go
+          </a>
+          , and the sync and trust checks are in{" "}
           <a className="underline" href={`${repo}/teams_sync.go`}>
             app/teams_sync.go
           </a>

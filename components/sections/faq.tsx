@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown } from "lucide-react";
 import { Button, DownloadButton } from "@/components/ui";
 import { cn } from "@/lib/utils";
+import { INSTALL_COMMAND_WINDOWS } from "@/lib/links";
 
 const faqs = [
   {
@@ -25,7 +26,7 @@ const faqs = [
   },
   {
     q: "Why do I install it from Terminal?",
-    a: "DBMX isn't code-signed or notarised yet, so macOS and Windows block a build downloaded in a browser. The install command downloads the same release, checks it against the release's SHA256SUMS and installs it; a download that doesn't match is not installed. You can read the script at dbmx.app/install.sh first. On Windows, run this in PowerShell: irm https://dbmx.app/install.ps1 | iex",
+    a: `DBMX isn't code-signed or notarised yet, so macOS and Windows block a build downloaded in a browser. The install command downloads the same release, checks it against the release's SHA256SUMS and installs it; a download that doesn't match is not installed. You can read the script at https://github.com/stardust1420/dbmx/blob/main/scripts/install/install.sh first. On Windows, run this in PowerShell: ${INSTALL_COMMAND_WINDOWS}`,
   },
   {
     q: "What does Stardust AI see?",
