@@ -175,8 +175,8 @@ export default function Security() {
           <li>
             Anyone holding your dbmx account session can replace your identity through the server
             by sending new keys. Your devices&apos; certificates are cleared, the shares sent to
-            you are deleted, and your teammates see &quot;key changed&quot;. You lose access to
-            what was shared with you until you set up and approve your devices again.
+            you are deleted, and your teammates see &quot;key changed&quot;. What was shared with you
+            has to be shared again.
           </li>
           <li>
             PostgreSQL grants some rights to everyone by default. On PostgreSQL 14 and older any
