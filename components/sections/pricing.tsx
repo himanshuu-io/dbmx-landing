@@ -36,7 +36,8 @@ export function Pricing() {
       </ul>
       <p className="mt-6 text-center text-sm text-neutral-400">
         Yearly is 10% off. Plans are bought and managed inside the app, under Plan &amp; Team. Stardust AI on our models
-        has a monthly allowance and rate limit per plan; your own provider key is not counted.
+        has a monthly allowance that depends on your plan; requests made with your own provider key don&apos;t count
+        toward it.
       </p>
     </section>
   );
