@@ -1,8 +1,4 @@
-"use client";
-
 import Image from "next/image";
-import { useState, type FormEvent } from "react";
-import { ArrowRight, Check } from "lucide-react";
 import { DownloadButton, Logo } from "@/components/ui";
 
 const columns = [
@@ -12,6 +8,8 @@ const columns = [
       { label: "How it works", href: "#how-it-works" },
       { label: "Features", href: "#features" },
       { label: "Privacy", href: "#privacy" },
+      { label: "Pricing", href: "#pricing" },
+      { label: "Security", href: "/security" },
       { label: "FAQ", href: "#faq" },
     ],
   },
@@ -22,29 +20,9 @@ const columns = [
       { label: "Contact", href: "mailto:hello@dbmx.dev" },
     ],
   },
-  {
-    title: "Legal",
-    links: [
-      { label: "Privacy policy", href: "#" },
-      { label: "Terms", href: "#" },
-    ],
-  },
 ];
 
 export function Footer() {
-  const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "done" | "error">("idle");
-
-  function onSubmit(e: FormEvent) {
-    e.preventDefault();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setStatus("error");
-      return;
-    }
-    setStatus("done");
-    setEmail("");
-  }
-
   return (
     <footer className="mx-auto max-w-7xl px-6 pt-16 pb-10 md:px-8">
       <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr]">
@@ -56,7 +34,7 @@ export function Footer() {
           <DownloadButton variant="secondary" className="mt-6" />
         </div>
 
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-8">
           {columns.map((c) => (
             <div key={c.title}>
               <p className="text-sm text-neutral-500">{c.title}</p>
@@ -71,40 +49,6 @@ export function Footer() {
               </ul>
             </div>
           ))}
-
-          <div className="col-span-2 sm:col-span-1">
-            <p className="text-sm text-neutral-500">Newsletter</p>
-            <p className="mt-4 text-sm text-neutral-300">Product updates, once a month. No spam.</p>
-            <form onSubmit={onSubmit} className="mt-4" noValidate>
-              <label htmlFor="newsletter" className="sr-only">
-                Email address
-              </label>
-              <div className="flex items-center rounded-lg bg-neutral-900 outline-coral focus-within:outline-1">
-                <input
-                  id="newsletter"
-                  type="email"
-                  value={email}
-                  onChange={(e) => {
-                    setEmail(e.target.value);
-                    setStatus("idle");
-                  }}
-                  placeholder="you@company.com"
-                  className="h-10 min-w-0 flex-1 bg-transparent px-3 text-sm text-neutral-50 outline-none placeholder:text-neutral-600"
-                />
-                <button
-                  type="submit"
-                  aria-label="Subscribe"
-                  className="mr-1 flex size-8 items-center justify-center rounded-md bg-neutral-800 text-neutral-50 transition hover:bg-neutral-700"
-                >
-                  {status === "done" ? <Check className="size-4" /> : <ArrowRight className="size-4" />}
-                </button>
-              </div>
-              <p aria-live="polite" className="mt-2 h-4 text-xs">
-                {status === "done" && <span className="text-neutral-300">Thanks — you&apos;re on the list.</span>}
-                {status === "error" && <span className="text-neutral-300">Enter a valid email address.</span>}
-              </p>
-            </form>
-          </div>
         </div>
       </div>
 

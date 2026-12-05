@@ -8,6 +8,7 @@ import { Features } from "@/components/sections/features";
 import { UseCases } from "@/components/sections/use-cases";
 import { Benefits } from "@/components/sections/benefits";
 import { Security } from "@/components/sections/security";
+import { Pricing } from "@/components/sections/pricing";
 import { Faq } from "@/components/sections/faq";
 import { Cta } from "@/components/sections/cta";
 import { Footer } from "@/components/sections/footer";
@@ -31,6 +32,8 @@ export default function Home() {
         <Benefits />
         <Rule />
         <Security />
+        <Rule />
+        <Pricing />
         <Rule />
         <Faq />
         <Rule />

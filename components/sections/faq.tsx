@@ -36,6 +36,10 @@ const faqs = [
     a: "On your machine. Hosts, users and passwords are kept in DBMX's local app data and are never sent to our servers. You can reach private databases over SSH tunnels and SSL.",
   },
   {
+    q: "What does it cost?",
+    a: "The client is free. Stardust AI needs a Pro or Team plan, and both start with a 14-day trial. See Pricing above.",
+  },
+  {
     q: "Is it ready for production databases?",
     a: "DBMX is young and under active development. We'd love you to try it, and we'd suggest a read replica or a staging database before you point it at production.",
   },
