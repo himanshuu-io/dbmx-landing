@@ -83,7 +83,7 @@ export function Hero() {
           >
             <span>PostgreSQL, with MySQL &amp; MongoDB soon</span>
             <span className="hidden h-4 w-px bg-neutral-700 sm:block" />
-            <span>Native desktop app for macOS</span>
+            <span>Native app for macOS, Windows and Linux</span>
             <span className="hidden h-4 w-px bg-neutral-700 sm:block" />
             <span>
               Connections stay <span className="text-neutral-50">on your machine</span>

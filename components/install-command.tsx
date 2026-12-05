@@ -6,8 +6,8 @@ import { INSTALL_COMMAND } from "@/lib/links";
 import { cn } from "@/lib/utils";
 
 /**
- * The site's main action: the Terminal one-liner that installs DBMX. The app isn't notarised,
- * and a curl download never gets the quarantine flag, so it opens without a Gatekeeper prompt.
+ * The site's main action: the Terminal one-liner that installs DBMX. The app isn't code-signed
+ * yet, so the script downloads the release itself and checks it against the release's SHA256SUMS.
  */
 export function InstallCommand({
   className,
@@ -63,7 +63,7 @@ export function InstallCommand({
 export function InstallNote({ className }: { className?: string }) {
   return (
     <p className={cn("max-w-lg text-center text-xs text-neutral-500", className)}>
-      Paste into Terminal to install the latest version into Applications.
+      Paste into Terminal on macOS or Linux. On Windows, see the FAQ.
     </p>
   );
 }

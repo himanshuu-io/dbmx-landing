@@ -17,11 +17,11 @@ const faqs = [
   },
   {
     q: "Which platforms can I use it on?",
-    a: "DBMX is a native desktop app for macOS. Windows and Linux builds are on the way.",
+    a: "macOS, Windows and Linux (a .deb, or a tarball for other distributions; Linux needs WebKitGTK 4.1).",
   },
   {
     q: "Why do I install it from Terminal?",
-    a: "DBMX isn't notarised by Apple yet, so macOS blocks a .dmg downloaded in your browser from opening. The install command downloads the same .dmg with curl, which macOS doesn't flag, and copies DBMX into Applications. You can read the script at dbmx.app/install.sh before running it. If you'd rather use the .dmg, open it once, then click Open Anyway in System Settings → Privacy & Security.",
+    a: "DBMX isn't code-signed or notarised yet, so macOS and Windows block a build downloaded in a browser. The install command downloads the same release, checks it against the release's SHA256SUMS and installs it; a download that doesn't match is not installed. You can read the script at dbmx.app/install.sh first. On Windows, run this in PowerShell: irm https://dbmx.app/install.ps1 | iex",
   },
   {
     q: "What does Stardust AI see?",

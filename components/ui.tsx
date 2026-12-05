@@ -119,7 +119,7 @@ export function DownloadButton({
   return (
     <a href="#download" className={buttonClass(variant, cn("gap-2", className))} {...props}>
       <Download className="size-4" />
-      Install for macOS
+      Install
     </a>
   );
 }

@@ -56,7 +56,7 @@ export function Cta() {
         <span className="block text-cream">Stardust brings the SQL.</span>
       </h2>
       <p className="relative mt-5 max-w-md text-center text-neutral-400">
-        Available now for macOS. Windows and Linux are on the way.
+        For macOS, Windows and Linux.
       </p>
       <InstallCommand className="relative mt-8" />
       <InstallNote className="relative mt-4" />
